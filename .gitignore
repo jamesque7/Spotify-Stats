@@ -1,0 +1,20 @@
+# Secrets — never commit real credentials
+.env
+
+# Python virtual environment
+venv/
+
+# Python bytecode cache
+__pycache__/
+*.pyc
+
+# Spotipy's token cache (contains access/refresh tokens)
+.cache
+.cache-*
+
+# SQLite database (added later in the roadmap)
+*.db
+*.sqlite3
+
+# OS / editor cruft
+.DS_Store
