@@ -1,12 +1,13 @@
 # Spotify Stats Tracker
 
-A cosy web app for seeing what you *really* listen to on Spotify — your top
-tracks and artists, what's playing right now, your recently-played, and a
-minutes-listened chart that grows over time.
+A web app to show your listening patterns on *Spotify*. It shows your top artists,
+top tracks, recently listened to tracks and a minutes listened bar chart. The chart
+grows over time as more of what you listen to is saved.
 
-This is a full-stack learning project. The goal is as much to understand how the
-backend and frontend fit together as it is to ship the app, so the code is
-comment-heavy on purpose.
+This was a learning project with the aim to learn as much as I could about frontend and
+backend and how they work together when building a real project. I believe I have achieved 
+that and will continue to update this project with more features.
+
 
 ## Stack
 
@@ -17,13 +18,10 @@ comment-heavy on purpose.
 
 ## How it's organised
 
-Each file has one job ("separation of concerns"):
-
 | File            | Job                                                              |
 |-----------------|-----------------------------------------------------------------|
 | `auth.py`       | Spotify OAuth config (scopes, client credentials)               |
 | `spotify.py`    | Calls the Spotify API (top tracks/artists, recently-played)     |
-| `stats.py`      | Turns raw API data into chart-ready numbers                     |
 | `models.py`     | Database engine + the `Play` table definition                   |
 | `store.py`      | Reads/writes rows — saving plays, reading minutes-per-day        |
 | `main.py`       | The FastAPI routes that tie it all together                     |
@@ -31,10 +29,10 @@ Each file has one job ("separation of concerns"):
 
 ### Why a database?
 
-Spotify only ever returns your **last ~50 plays** — a rolling window that never
-accumulates. To chart minutes listened *over time*, the app saves each new play
-into a local database on every visit (skipping ones it's already seen). Over
-days and weeks this builds a real history that outlives Spotify's short window.
+I decided to use a database over just simply the raw data the spotify API
+returns as the API only returns the ~50 previous tracks played. Using a database
+allows me to build a profile on the user over time and eventually be able to 
+display data about the user covering more than just a day worth of listening.
 
 ## Running it locally
 
@@ -64,18 +62,10 @@ days and weeks this builds a real history that outlives Spotify's short window.
 > hang while watching the `venv/` folder. Template edits still hot-reload; Python
 > changes need a manual restart.
 
-## Notes on the Spotify API
-
-Since late 2024 Spotify removed several fields for new apps, so a few originally
-planned features aren't possible: **genres** and **artist/track popularity** come
-back empty, which rules out genre stats and a "mainstream-ness" personality
-score. Everything this app shows is built from data that's still available:
-minutes listened, when you listen, top tracks/artists, and recently-played.
-
 ## Roadmap
 
 **v1.0.0 (this release)** — top tracks/artists, now-playing, recently-played,
 and a minutes-listened chart backed by a growing local database.
 
-**Later** — playlists from your listening activity; friends and sharing;
-Postgres + a proper Tailwind build step at deployment.
+**Later** — I plan on adding creating playlists based on listening patterns,
+friends and sharing and switching to postgres from SQLite.

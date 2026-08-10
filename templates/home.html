@@ -5,30 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Spotify Stats</title>
 
-  <!-- Tailwind via the Play CDN: one line, no build tools — perfect while learning.
-       At deploy time you'd swap this for a proper build step (see chat). -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- A soft, rounded font so it feels cosy rather than clinical (optional). -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 
-  <!-- Register the font with Tailwind so the `font-sans` class uses Nunito. -->
   <script>
-    /* global tailwind */
+
     tailwind.config = {
       theme: { extend: { fontFamily: { sans: ['Nunito', 'sans-serif'] } } }
     }
   </script>
 
-  <!-- Chart.js: a JavaScript library that draws charts onto a <canvas> element. -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body class="bg-amber-50 text-stone-800 font-sans">
 
-  <!-- NOW PLAYING — pinned to the top-left, stays put while you scroll.
-       `fixed` positions it relative to the VIEWPORT (the window), not the page,
-       so scrolling the page doesn't move it. `z-50` keeps it above the cards. -->
+
   {% if current['playing'] == false %}
     <div class="fixed top-4 left-4 z-50 bg-white rounded-2xl shadow-lg p-3 max-w-xs">
       <p class="text-xs font-bold uppercase tracking-wide text-stone-400">Now Playing</p>
@@ -47,26 +41,22 @@
     </div>
   {% endif %}
 
-  <!-- One centred column that never gets too wide to read comfortably. -->
   <div class="max-w-2xl mx-auto px-4 py-10">
 
     <h1 class="text-4xl font-extrabold text-center mb-8">WHAT YOU LISTEN TO</h1>
 
-    <!-- Minutes Listened — a chart drawn by Chart.js into the <canvas> below. -->
     <section class="bg-white rounded-2xl shadow-sm p-6 mb-6">
       <h2 class="text-xl font-bold text-stone-700 mb-4">Minutes Listened :]</h2>
-      <!-- Chart.js needs a sized box to draw into: `relative` + a fixed height
-           (h-64 = 16rem) gives it one, so the chart can't collapse. -->
+
       <div class="relative h-64">
         <canvas id="minutesChart"></canvas>
       </div>
     </section>
 
-    <!-- Top Tracks (STYLED — this is your worked example to copy from) -->
     <section class="bg-white rounded-2xl shadow-sm p-6 mb-6">
       <h2 class="text-xl font-bold text-stone-700 mb-4">Top Tracks :]</h2>
       <ol class="space-y-2">
-        {% for track in top_tracks['items'] %}
+        {% for track in topTracks['items'] %}
           <li class="flex items-baseline gap-3">
             <span class="w-6 text-right font-bold text-amber-500">{{ loop.index }}</span>
             <span>
@@ -78,11 +68,10 @@
       </ol>
     </section>
 
-    <!-- Top Artists -->
     <section class="bg-white rounded-2xl shadow-sm p-6 mb-6">
       <h2 class="text-xl font-bold text-stone-700 mb-4">Top Artists :]</h2>
       <ol class="space-y-2">
-        {% for artist in top_artists['items'] %}
+        {% for artist in topArtists['items'] %}
           <li class="flex items-baseline gap-3">
             <span class="w-6 text-right font-bold text-amber-500">{{ loop.index }}</span>
             <span class="font-semibold text-stone-800">{{ artist['name'] }}</span>
@@ -91,7 +80,6 @@
       </ol>
     </section>
 
-    <!-- Recently Played -->
     <section class="bg-white rounded-2xl shadow-sm p-6 mb-6">
       <h2 class="text-xl font-bold text-stone-700 mb-4">Recently Played :]</h2>
       <ol class="space-y-2">
@@ -109,17 +97,9 @@
 
   </div>
 
-  <!-- The backend's data, dropped into an INERT JSON tag (the browser does not
-       run type="application/json" scripts). This is where the Jinja print tag now
-       lives — a spot your editor won't lint as JavaScript, so no phantom errors.
-       This tag is still the backend->frontend bridge; just data, not code. -->
   <script id="listening-data" type="application/json">{{ listening | tojson }}</script>
 
-  <!-- This script is now 100% valid JavaScript: it reads the data back out with
-       JSON.parse and draws the chart. `/* global Chart */` tells the editor that
-       `Chart` is provided by the Chart.js CDN loaded in <head>. -->
   <script>
-    /* global Chart */
     const listening = JSON.parse(document.getElementById("listening-data").textContent);
 
     new Chart(document.getElementById("minutesChart"), {
@@ -129,13 +109,13 @@
         datasets: [{
           label: "Minutes listened",
           data: listening.values,
-          backgroundColor: "#f59e0b",   // amber-500, to match the theme
+          backgroundColor: "#f59e0b", 
           borderRadius: 8
         }]
       },
       options: {
         responsive: true,
-        maintainAspectRatio: false,   // fill the sized container above, don't self-size
+        maintainAspectRatio: false,   
         plugins: { legend: { display: false } },
         scales: { y: { beginAtZero: true } }
       }

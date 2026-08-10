@@ -1,28 +1,28 @@
 import spotipy
-from auth import get_spotify_oauth
+from auth import getSpotifyOAuth
 
 
-def get_spotify_client() -> spotipy.Spotify:
-    
-    return spotipy.Spotify(auth_manager=get_spotify_oauth())
+def getSpotifyClient() -> spotipy.Spotify:
 
-def get_top_artists(sp: spotipy.Spotify, limit: int = 20, time_range: str = "medium_term"):
-    
+    return spotipy.Spotify(auth_manager=getSpotifyOAuth())
+
+def getTopArtists(sp: spotipy.Spotify, limit: int = 20, timeRange: str = "medium_term"):
+
     topArtists = sp.current_user_top_artists(limit=20, time_range="short_term")
     return topArtists
 
-def get_top_tracks(sp: spotipy.Spotify, limit: int = 20, time_range: str = "medium_term"):
+def getTopTracks(sp: spotipy.Spotify, limit: int = 20, timeRange: str = "medium_term"):
 
     topTracks = sp.current_user_top_tracks(limit=20, time_range="short_term")
     return topTracks
 
-def recentlyPlayed(sp: spotipy.Spotify):
+def getRecentlyPlayed(sp: spotipy.Spotify):
     currentTrack = sp.current_user_playing_track()
-    recentlyPlayed = sp.current_user_recently_played(limit=20)
-    
-    if currentTrack==None:
-        return {"playing": False}, recentlyPlayed
+    recentTracks = sp.current_user_recently_played(limit=20)
+
+    if currentTrack==None: # Spotify's API returns None if nothing is being played
+        return {"playing": False}, recentTracks
     else:
-        return currentTrack, recentlyPlayed
+        return currentTrack, recentTracks
     
 

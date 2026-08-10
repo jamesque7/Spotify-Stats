@@ -7,7 +7,7 @@ load_dotenv()
 SCOPES = "user-top-read user-read-recently-played user-read-currently-playing user-read-email"
 
 
-def get_spotify_oauth() -> SpotifyOAuth:
+def getSpotifyOAuth() -> SpotifyOAuth:
     
     clientID = os.getenv("SPOTIFY_CLIENT_ID")
     clientSecret = os.getenv("SPOTIFY_CLIENT_SECRET")
