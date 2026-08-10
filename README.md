@@ -16,6 +16,11 @@ that and will continue to update this project with more features.
 - **Database:** SQLite via SQLAlchemy (accumulates play history over time)
 - **Frontend:** server-rendered Jinja2 templates, Tailwind (CDN) + Chart.js
 
+## Screenshots
+![Screenshot showing main page](screenshots/mainpage.png)
+![Screenshot showing top artists](screenshots/topArtists.png)
+![Screenshot showing recently played tracks](screenshots/recentlyPlayed.png)
+
 ## How it's organised
 
 | File            | Job                                                              |
